@@ -14,16 +14,18 @@ enum GearState { # Divide damage by incrementing number to make it harder to gea
 
 const max_gear: int = 5
 var current_gear: GearState = GearState.ONE
-var current_value: int = 0
+var current_value: int = 0 # Current gear-meter value (max 100)
 
 var animation_time = 0.5
 
+var decay_amount = 20 # Round down to nearest 'decay_amount' when decaying. Example if decay amount is 20, then decay_value(50) will become 40.
 var time_until_decay = 2
 var time_until_geardown = 2
 var decay_timer = time_until_decay
 var geardown_timer = time_until_geardown
 
 func _physics_process(delta: float) -> void:
+	# Decay timer goes down from 'time_until_decay' seconds. When it goes below 0, gear-meter begins to decay
 	if decay_timer < 0:
 		if geardown_timer < 0 and current_gear != GearState.ONE:
 			geardown_timer = time_until_geardown
@@ -35,10 +37,7 @@ func _physics_process(delta: float) -> void:
 			else:
 				geardown_timer = time_until_geardown
 				decay_timer = time_until_decay
-				if current_value < 10:
-					update_bar(current_value, 0)
-				else:
-					update_bar(current_value, current_value-10)
+				update_bar(current_value, decay_value(current_value))
 	decay_timer -= delta
 
 func add_value(value: int):
@@ -52,7 +51,12 @@ func add_value(value: int):
 		update_bar(current_value, new_value, true)
 	else:
 		update_bar(current_value, new_value)
-	
+
+func decay_value(value: int) -> int:
+	if value % decay_amount == 0:
+		return value - decay_amount
+	return floor(value / decay_amount) * decay_amount
+
 func update_bar(old_value: int, new_value: int, geared_up: int = false):
 	current_value = new_value
 	var tween := create_tween()
