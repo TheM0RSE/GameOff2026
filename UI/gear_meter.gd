@@ -1,11 +1,33 @@
 extends TextureProgressBar
 
-enum GearState { # Divide damage by incrementing number to make it harder to gear up
-	ONE = 1,
-	TWO = 2,
-	THREE = 4,
-	FOUR = 5,
-	FIVE = -1,
+enum GearState {ONE, TWO, THREE, FOUR, FIVE}
+
+var gear_data: Dictionary = {
+	GearState.ONE: {
+		"speed_mult": 1,
+		"jump_mult": 1,
+		"scaling_factor": 1,
+	},
+	GearState.TWO: {
+		"speed_mult": 1.2,
+		"jump_mult": 1.2,
+		"scaling_factor": 0.5,
+	},
+	GearState.THREE: {
+		"speed_mult": 1.4,
+		"jump_mult": 1.4,
+		"scaling_factor": 0.25,
+	},
+	GearState.FOUR: {
+		"speed_mult": 1.6,
+		"jump_mult": 1.6,
+		"scaling_factor": 0.10,
+	},
+	GearState.FIVE: {
+		"speed_mult": 2,
+		"jump_mult": 2,
+		"scaling_factor": 0.05,
+	},
 }
 
 @export var animation_player: AnimationPlayer
@@ -42,13 +64,14 @@ func _physics_process(delta: float) -> void:
 
 func add_value(value: int):
 	decay_timer = time_until_decay
-	if current_gear == GearState.FIVE:
-		return
-	value /= current_gear
+	value *= gear_data[current_gear]["scaling_factor"]
 	var new_value = current_value + value
 	if new_value >= 100:
-		gear()
-		update_bar(current_value, new_value, true)
+		if current_gear == GearState.FIVE:
+			update_bar(current_value, 100)
+		else:
+			gear()
+			update_bar(current_value, new_value, true)
 	else:
 		update_bar(current_value, new_value)
 
@@ -61,9 +84,7 @@ func update_bar(old_value: int, new_value: int, geared_up: int = false):
 	current_value = new_value
 	var tween := create_tween()
 	tween.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
-	if current_gear == GearState.FIVE:
-		tween.tween_property(self, "value", 100, animation_time).from(old_value)
-	elif geared_up:
+	if geared_up:
 		tween.tween_method(_update_wrapped_value, old_value, new_value, animation_time)
 	else:
 		tween.tween_property(self, "value", new_value, animation_time).from(old_value)
@@ -82,8 +103,6 @@ func gear(gear_down: bool = false):
 	if gear_sfx:
 		gear_sfx.stop()
 		gear_sfx.play()
-	if current_gear == GearState.FIVE:
-		self.value = 100
 	
 func _update_wrapped_value(raw_val: float):
 	current_value = fmod(raw_val, 100)
