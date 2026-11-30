@@ -19,6 +19,7 @@ config/icon="res://icon.svg"
 
 GameManager="*uid://yrluxyy2xw4n"
 MusicPlayer="*uid://dnwykitp8g7vs"
+Settings="*uid://cp4i3wmgvcdca"
 
 [display]
 

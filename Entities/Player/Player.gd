@@ -96,7 +96,6 @@ const AIR_ACCEL = 15
 const AIR_FRICTION = 0.5
 
 # Mouse & camera variables
-var mouse_sensitivity := 0.005
 var mouse_input = Vector2.ZERO
 
 @export var camera : Camera3D
@@ -119,6 +118,11 @@ func _ready() -> void:
 	base_fov = camera.fov
 	cam_offset = stand_cam_y
 	
+	base_fov = Settings.fov
+	camera.fov = base_fov
+	camera_fx_strength = Settings.camera_fx
+	Settings.changed.connect(_on_settings_changed)
+	
 	if weapon_scene:
 		var new_weapon = weapon_scene.instantiate()
 		if new_weapon is Weapon:
@@ -126,6 +130,10 @@ func _ready() -> void:
 			new_weapon.camera = camera
 			new_weapon.player = self
 		weapon_point.add_child(current_weapon)
+		
+func _on_settings_changed():
+	base_fov = Settings.fov
+	camera_fx_strength = Settings.camera_fx		
 	
 func _unhandled_input(event):
 	if event is InputEventMouseMotion:
@@ -217,9 +225,12 @@ func update_height(delta):
 	camera.position.y = cam_smooth_y - global_position.y
 	
 func mouse_move():
-	rotate_y(-mouse_input.x * mouse_sensitivity)
+	var sens = Settings.get_mouse_sensitivity()
+	var invert = -1.0 if Settings.invert_y else 1.0
 
-	cam_rotation.x -= mouse_input.y * mouse_sensitivity
+	rotate_y(-mouse_input.x * sens)
+
+	cam_rotation.x -= mouse_input.y * sens * invert
 	cam_rotation.x = clamp(cam_rotation.x, deg_to_rad(-89), deg_to_rad(89))
 	camera.rotation.x = cam_rotation.x
 
@@ -387,14 +398,14 @@ func update_camera_fx(delta):
 	
 	if is_sliding:
 		var side = slide_direction.dot(transform.basis.x)
-		target_tilt += -side * deg_to_rad(5)
+		target_tilt += -side * deg_to_rad(5) * camera_fx_strength
 	
 	camera.rotation.z = lerp(camera.rotation.z, target_tilt, 10 * delta)
 	
 	if is_sliding and is_on_floor():
 		shake = max(shake, 0.005)
 	
-	var s = shake * camera_fx_strength
+	var s = shake * Settings.screen_shake
 	camera.h_offset = randf_range(-s, s)
 	camera.v_offset = randf_range(-s, s)
 	shake = move_toward(shake, 0.0, 0.8 * delta)
