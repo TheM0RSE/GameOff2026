@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://bomu7vtjenehk"]
+
+[ext_resource type="Script" uid="uid://cng2y8eqcu0fw" path="res://Entities/WorkerRobot/Laser/Laser.gd" id="1_jjx5j"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3n5wa"]
+albedo_color = Color(1, 0.2, 0, 1)
+backlight_enabled = true
+backlight = Color(1, 1, 1, 1)
+refraction_enabled = true
+refraction_scale = 1.0
+
+[node name="Laser" type="Node3D" unique_id=904047202]
+script = ExtResource("1_jjx5j")
+
+[node name="Model" type="CSGBox3D" parent="." unique_id=96733548]
+material_override = SubResource("StandardMaterial3D_3n5wa")
+size = Vector3(0.5, 0.1, 0.1)
