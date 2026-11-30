@@ -14,6 +14,8 @@ extends CharacterBody3D
 @export var nav_agent: NavigationAgent3D
 @export var animation_player: AnimationPlayer
 
+@export var laser_scene : PackedScene
+
 func _ready() -> void:
 	# Wait for the navigation map to sync
 	await get_tree().physics_frame
