@@ -6,11 +6,13 @@ extends CharacterBody3D
 
 @export var health_component: HealthComponent # Handles health and damage
 @export var health_bar: ProgressBar
+@export var hit_point: Label3D
 
 @export var head_collider: Area3D # Head collider
 @export var body_collider: Area3D # Body collider
 
-@onready var nav_agent: NavigationAgent3D =  $NavigationAgent3D
+@export var nav_agent: NavigationAgent3D
+@export var animation_player: AnimationPlayer
 
 func _ready() -> void:
 	# Wait for the navigation map to sync
@@ -69,7 +71,10 @@ func _on_health_component_health_changed(current_health: int): # What happens wh
 
 func _on_health_component_damage_taken(amount: int) -> void: # What happens when the enemy takes damage?
 	print("Enemy takes %s damage" % amount)
-	pass 
+	if animation_player:
+		hit_point.text = str(amount)
+		animation_player.stop()
+		animation_player.play("hit_point_anim")
 
 func _on_health_component_died() -> void: # What happens when the enemy dies?
 	queue_free() # Deletes itself

@@ -8,7 +8,6 @@ extends TextureProgressBar
 const max_gear: int = 5
 const GearState = GameManager.GearState
 const GEAR_DATA = GameManager.GEAR_DATA
-var current_value: int = 0 # Current gear-meter value (max 100)
 
 var animation_time = 0.5
 
@@ -26,26 +25,26 @@ func _physics_process(delta: float) -> void:
 			gear(true)
 			update_bar(100, 90)
 		else:
-			if current_value <= 0:
+			if GameManager.get_gearmeter_value() <= 0:
 				geardown_timer -= delta
 			else:
 				geardown_timer = time_until_geardown
 				decay_timer = time_until_decay
-				update_bar(current_value, decay_value(current_value))
+				update_bar(GameManager.get_gearmeter_value(), decay_value(GameManager.get_gearmeter_value()))
 	decay_timer -= delta
 
 func add_value(value: int):
 	decay_timer = time_until_decay
 	value *= GameManager.get_scaling_factor()
-	var new_value = current_value + value
+	var new_value = GameManager.get_gearmeter_value() + value
 	if new_value >= 100:
 		if GameManager.get_gear_state() == GearState.FIVE:
-			update_bar(current_value, 100)
+			update_bar(GameManager.get_gearmeter_value(), 100)
 		else:
 			gear()
-			update_bar(current_value, new_value, true)
+			update_bar(GameManager.get_gearmeter_value(), new_value, true)
 	else:
-		update_bar(current_value, new_value)
+		update_bar(GameManager.get_gearmeter_value(), new_value)
 
 func decay_value(value: int) -> int:
 	if value % decay_amount == 0: # If value is divisable by decay_amount, remove that amount from value
@@ -53,12 +52,13 @@ func decay_value(value: int) -> int:
 	return floor(value / decay_amount) * decay_amount # Else, floor down to the nearest number divisable by decay_amount
 
 func update_bar(old_value: int, new_value: int, geared_up: int = false):
-	current_value = new_value
 	var tween := create_tween()
 	tween.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	if geared_up:
+		GameManager.update_gearmeter_value(new_value-100)
 		tween.tween_method(_update_wrapped_value, old_value, new_value, animation_time)
 	else:
+		GameManager.update_gearmeter_value(new_value)
 		tween.tween_property(self, "value", new_value, animation_time).from(old_value)
 	
 func gear(gear_down: bool = false):
@@ -77,5 +77,4 @@ func gear(gear_down: bool = false):
 		gear_sfx.play()
 	
 func _update_wrapped_value(raw_val: float):
-	current_value = fmod(raw_val, 100)
-	self.value = current_value
+	self.value = fmod(raw_val, 100)

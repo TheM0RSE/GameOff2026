@@ -261,12 +261,12 @@ func dash_and_move(delta):
 			horizontal = slide_direction * max(horizontal.length(), slide_speed)
 	
 	# Set target direction
-	var target = direction * speed
+	var target = direction * speed * GameManager.get_speed_mult()
 	
 	# Handle dash
 	if is_dashing:
 		dash_timer -= delta
-		horizontal = dash_direction * dash_speed
+		horizontal = dash_direction * dash_speed * GameManager.get_speed_mult()
 		
 		if dash_timer <= 0:
 			is_dashing = false
@@ -334,7 +334,7 @@ func jump(delta):
 		if is_sliding:
 			is_sliding = false
 		
-		velocity.y = JUMP_VELOCITY
+		velocity.y = JUMP_VELOCITY * GameManager.get_jump_mult()
 		jump_buffer_timer = 0.0 # Consume the buffer
 		coyote_timer = 0.0
 		
