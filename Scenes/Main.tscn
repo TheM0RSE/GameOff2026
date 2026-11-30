@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://do471sf84n5uo" path="res://Skyboxes/PSX_Skyboxes_SpaceNebula/ringed_planet/panorama_1024x512.png" id="1_pbw6q"]
 [ext_resource type="PackedScene" uid="uid://c2f7or57sbcfm" path="res://Entities/Player/Player.tscn" id="1_r150o"]
+[ext_resource type="PackedScene" uid="uid://drswxunfysj57" path="res://Weapons/Glock/Glock.tscn" id="3_frkhe"]
 [ext_resource type="Material" uid="uid://c15qc4yy034j3" path="res://Environment/Materials/Rock/Rock_01/new_standard_material_3d.tres" id="3_v1gob"]
 [ext_resource type="PackedScene" uid="uid://bic3k18q2t0ui" path="res://Models/Table/Table.glb" id="4_rgh2o"]
 [ext_resource type="PackedScene" uid="uid://dulq0ckibflvo" path="res://Entities/WorkerRobot/WorkerRobot.tscn" id="7_50glp"]
@@ -113,6 +114,7 @@ shadow_enabled = true
 
 [node name="Player" parent="SubViewportContainer/SubViewport/World" unique_id=1972926718 node_paths=PackedStringArray("gear_meter") instance=ExtResource("1_r150o")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 3.962905, 1.6657808, -2.8684998)
+weapon_scene = ExtResource("3_frkhe")
 gear_meter = NodePath("../../../../UI/CanvasLayer/GearMeter")
 
 [node name="NavigationRegion3D" type="NavigationRegion3D" parent="SubViewportContainer/SubViewport/World" unique_id=1232932362]

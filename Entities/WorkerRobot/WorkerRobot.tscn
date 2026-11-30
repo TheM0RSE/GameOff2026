@@ -856,16 +856,80 @@ border_color = Color(0, 0, 0, 1)
 bg_color = Color(1, 0, 0, 1)
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_3n5wa"]
-viewport_path = NodePath("Healthbar/SubViewport")
+viewport_path = NodePath("Healthbar/HealthBarViewport")
 
-[node name="Customer" type="CharacterBody3D" unique_id=1439125245 node_paths=PackedStringArray("health_component", "health_bar", "head_collider", "body_collider")]
+[sub_resource type="Animation" id="Animation_a4rd5"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Healthbar/HitPoint:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-0.003, 2.2, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Healthbar/HitPoint:transparency")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+
+[sub_resource type="Animation" id="Animation_8tp8q"]
+resource_name = "hit_point_anim"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Healthbar/HitPoint:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(0.2332585, 1),
+"update": 0,
+"values": [Vector3(-0.003, 2.2, 0), Vector3(-0.003, 2.5, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Healthbar/HitPoint:transparency")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.5),
+"transitions": PackedFloat32Array(1, 1, 10.928331),
+"update": 0,
+"values": [1.0, 0.0, 1.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_1u0dn"]
+_data = {
+&"RESET": SubResource("Animation_a4rd5"),
+&"hit_point_anim": SubResource("Animation_8tp8q")
+}
+
+[node name="Customer" type="CharacterBody3D" unique_id=1439125245 node_paths=PackedStringArray("health_component", "health_bar", "hit_point", "head_collider", "body_collider", "nav_agent", "animation_player")]
 collision_layer = 4
 collision_mask = 5
 script = ExtResource("1_5ftmo")
 health_component = NodePath("HealthComponent")
-health_bar = NodePath("Healthbar/SubViewport/ProgressBar")
+health_bar = NodePath("Healthbar/HealthBarViewport/ProgressBar")
+hit_point = NodePath("Healthbar/HitPoint")
 head_collider = NodePath("Model/Armature/Skeleton3D/HeadColliderAttachment/HeadCollider")
 body_collider = NodePath("Model/Armature/Skeleton3D/BodyColliderAttachment/BodyCollider")
+nav_agent = NodePath("NavigationAgent3D")
+animation_player = NodePath("AnimationPlayer")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1932769100]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
@@ -1127,10 +1191,10 @@ metadata/_custom_type_script = "uid://bkg6m7vj236a2"
 
 [node name="Healthbar" type="Node3D" parent="." unique_id=233924472]
 
-[node name="SubViewport" type="SubViewport" parent="Healthbar" unique_id=749120238]
+[node name="HealthBarViewport" type="SubViewport" parent="Healthbar" unique_id=749120238]
 size = Vector2i(150, 20)
 
-[node name="ProgressBar" type="ProgressBar" parent="Healthbar/SubViewport" unique_id=1000865082]
+[node name="ProgressBar" type="ProgressBar" parent="Healthbar/HealthBarViewport" unique_id=1000865082]
 custom_minimum_size = Vector2(150, 20)
 offset_right = 150.0
 offset_bottom = 27.0
@@ -1140,10 +1204,20 @@ step = 1.0
 value = 100.0
 show_percentage = false
 
-[node name="Sprite3D" type="Sprite3D" parent="Healthbar" unique_id=1047149226]
+[node name="HealthBarSprite" type="Sprite3D" parent="Healthbar" unique_id=1047149226]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, 0)
 billboard = 1
 texture = SubResource("ViewportTexture_3n5wa")
+
+[node name="HitPoint" type="Label3D" parent="Healthbar" unique_id=1818349289]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.003, 2.2, 0)
+transparency = 1.0
+billboard = 1
+text = "10
+"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=403425665]
+libraries/ = SubResource("AnimationLibrary_1u0dn")
 
 [connection signal="navigation_finished" from="NavigationAgent3D" to="." method="_on_navigation_agent_3d_navigation_finished"]
 [connection signal="damage_taken" from="HealthComponent" to="." method="_on_health_component_damage_taken"]

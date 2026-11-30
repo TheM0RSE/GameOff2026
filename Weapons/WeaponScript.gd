@@ -39,10 +39,10 @@ func shoot():
 		
 		
 		# TESTING (CREATES BOX WHERE MOUSE IS POINTED)
-		var box = CSGBox3D.new()
-		box.size = Vector3(.1, .1, .1)
-		box.position = coll_position
-		get_tree().current_scene.add_child(box)
+		#var box = CSGBox3D.new()
+		#box.size = Vector3(.1, .1, .1)
+		#box.position = coll_position
+		#get_tree().current_scene.add_child(box)
 		# TESTING
 	
 	if recoil_force != 0.0: # If there is recoil_force
