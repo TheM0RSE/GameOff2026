@@ -941,7 +941,6 @@ path_desired_distance = 0.5
 target_desired_distance = 0.4
 path_max_distance = 5.01
 simplify_path = true
-debug_enabled = true
 debug_use_custom = true
 
 [node name="Model" type="Node3D" parent="." unique_id=1440048831]
