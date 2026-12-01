@@ -25,12 +25,10 @@ func shoot():
 	var aim_direction = (ray_to - ray_from).normalized()
 	var space_state = get_world_3d().direct_space_state
 	var query = PhysicsRayQueryParameters3D.create(ray_from, ray_to)
-	query.collision_mask = 3
 	query.collide_with_areas = true
+	query.collision_mask = 3
 	var collision = space_state.intersect_ray(query)
 	if collision:
-		var coll_position = collision["position"] # Get the intersect point of the first collision
-		
 		var hit = collision["collider"]
 		if hit.owner.has_method("take_damage"):
 			var damage = hit.owner.take_damage(hit, damage)

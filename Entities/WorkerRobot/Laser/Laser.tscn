@@ -2,16 +2,25 @@
 
 [ext_resource type="Script" uid="uid://cng2y8eqcu0fw" path="res://Entities/WorkerRobot/Laser/Laser.gd" id="1_jjx5j"]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3n5wa"]
-albedo_color = Color(1, 0.2, 0, 1)
-backlight_enabled = true
-backlight = Color(1, 1, 1, 1)
-refraction_enabled = true
-refraction_scale = 1.0
+[sub_resource type="BoxShape3D" id="BoxShape3D_21he0"]
+size = Vector3(0.1, 0.1, 0.5)
 
-[node name="Laser" type="Node3D" unique_id=904047202]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1s0oi"]
+albedo_color = Color(1, 0, 0.101960786, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_3n5wa"]
+size = Vector3(0.1, 0.1, 0.5)
+
+[node name="Laser" type="Area3D" unique_id=2113683196]
+collision_layer = 8
+collision_mask = 3
 script = ExtResource("1_jjx5j")
 
-[node name="Model" type="CSGBox3D" parent="." unique_id=96733548]
-material_override = SubResource("StandardMaterial3D_3n5wa")
-size = Vector3(0.5, 0.1, 0.1)
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=967157674]
+shape = SubResource("BoxShape3D_21he0")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=108741479]
+material_override = SubResource("StandardMaterial3D_1s0oi")
+mesh = SubResource("BoxMesh_3n5wa")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
