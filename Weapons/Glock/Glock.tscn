@@ -44,6 +44,7 @@ _data = {
 script = ExtResource("1_wdrh0")
 shoot_sfx = NodePath("ShootSFX")
 animation_player = NodePath("AnimationPlayer")
+damage = 10
 
 [node name="Model" parent="." unique_id=465695505 instance=ExtResource("2_egyqe")]
 transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0, 0, 0)

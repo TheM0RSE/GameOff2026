@@ -14,7 +14,12 @@ extends CharacterBody3D
 @export var nav_agent: NavigationAgent3D
 @export var animation_player: AnimationPlayer
 
+@export var laser_cooldown = 0.5
+var laser_cooldown_timer = laser_cooldown
 @export var laser_scene : PackedScene
+@export var shoot_point : Node3D
+
+var world_node : Node3D
 
 func _ready() -> void:
 	# Wait for the navigation map to sync
@@ -50,6 +55,21 @@ func _physics_process(delta: float) -> void:
 		
 		
 	move_and_slide()
+	
+	if laser_cooldown_timer < 0:
+		laser_cooldown_timer = laser_cooldown
+		shoot()
+	
+	laser_cooldown_timer -= delta
+
+func shoot():
+	if not laser_scene or not player or not world_node:
+		return
+	var laser = laser_scene.instantiate()
+	laser.global_position = shoot_point.global_position
+	laser.direction = (player.global_position - shoot_point.global_position).normalized()
+	laser.rotation = Basis.looking_at(laser.direction, Vector3.UP).get_euler()
+	world_node.add_child(laser)
 
 func take_damage(collider: Area3D, damage: int) -> int:
 	if not health_component:
@@ -79,5 +99,5 @@ func _on_health_component_damage_taken(amount: int) -> void: # What happens when
 		animation_player.play("hit_point_anim")
 
 func _on_health_component_died() -> void: # What happens when the enemy dies?
+	GameManager.add_score(1)
 	queue_free() # Deletes itself
-	pass 

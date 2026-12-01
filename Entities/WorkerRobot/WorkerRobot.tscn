@@ -1,6 +1,7 @@
 [gd_scene format=4 uid="uid://dulq0ckibflvo"]
 
 [ext_resource type="Script" uid="uid://34xxbmqyql2y" path="res://Entities/WorkerRobot/WorkerRobot.gd" id="1_5ftmo"]
+[ext_resource type="PackedScene" uid="uid://bomu7vtjenehk" path="res://Entities/WorkerRobot/Laser/Laser.tscn" id="2_8tp8q"]
 [ext_resource type="Texture2D" uid="uid://drufd3rmcdb1x" path="res://Entities/WorkerRobot/Model/RobotWithAnim_Aluminium.jpg" id="2_aqujx"]
 [ext_resource type="Script" uid="uid://bkg6m7vj236a2" path="res://Entities/HealthComponent.gd" id="3_a4rd5"]
 
@@ -919,7 +920,7 @@ _data = {
 &"hit_point_anim": SubResource("Animation_8tp8q")
 }
 
-[node name="Customer" type="CharacterBody3D" unique_id=1439125245 node_paths=PackedStringArray("health_component", "health_bar", "hit_point", "head_collider", "body_collider", "nav_agent", "animation_player")]
+[node name="Customer" type="CharacterBody3D" unique_id=1439125245 node_paths=PackedStringArray("health_component", "health_bar", "hit_point", "head_collider", "body_collider", "nav_agent", "animation_player", "shoot_point")]
 collision_layer = 4
 collision_mask = 5
 script = ExtResource("1_5ftmo")
@@ -930,6 +931,8 @@ head_collider = NodePath("Model/Armature/Skeleton3D/HeadColliderAttachment/HeadC
 body_collider = NodePath("Model/Armature/Skeleton3D/BodyColliderAttachment/BodyCollider")
 nav_agent = NodePath("NavigationAgent3D")
 animation_player = NodePath("AnimationPlayer")
+laser_scene = ExtResource("2_8tp8q")
+shoot_point = NodePath("ShootPoint")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1932769100]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
@@ -1217,6 +1220,9 @@ text = "10
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=403425665]
 libraries/ = SubResource("AnimationLibrary_1u0dn")
+
+[node name="ShootPoint" type="Node3D" parent="." unique_id=289729545]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.695367, 0)
 
 [connection signal="navigation_finished" from="NavigationAgent3D" to="." method="_on_navigation_agent_3d_navigation_finished"]
 [connection signal="damage_taken" from="HealthComponent" to="." method="_on_health_component_damage_taken"]

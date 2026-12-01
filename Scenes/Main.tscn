@@ -13,6 +13,7 @@
 [ext_resource type="Script" uid="uid://b7j8oinw4ygei" path="res://Scenes/fps.gd" id="9_vy5pj"]
 [ext_resource type="Script" uid="uid://b57ipvfujt6s4" path="res://UI/gear_meter.gd" id="10_grg3l"]
 [ext_resource type="AudioStream" uid="uid://ctpg4tthmllcw" path="res://UI/GearMeter/GearSFX.wav" id="12_grg3l"]
+[ext_resource type="Script" uid="uid://icsffn82o6wn" path="res://Scenes/score_label.gd" id="14_1p5hy"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_v1gob"]
 panorama = ExtResource("1_pbw6q")
@@ -71,6 +72,20 @@ _data = {
 &"gear_spin": SubResource("Animation_grg3l")
 }
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1des2"]
+bg_color = Color(0.6, 0.6, 0.6, 0.039215688)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_an6q6"]
+bg_color = Color(0.629923, 0, 0.24765047, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
 [node name="Main" type="Node3D" unique_id=1558236688]
 
 [node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=1829836931]
@@ -112,10 +127,11 @@ spot_angle = 48.258846
 transform = Transform3D(-0.62728643, 0.23172829, -0.74351454, -0.13602789, 0.9074293, 0.39757875, 0.76681685, 0.3505344, -0.5376965, 0, 6.527805, 0)
 shadow_enabled = true
 
-[node name="Player" parent="SubViewportContainer/SubViewport/World" unique_id=1972926718 node_paths=PackedStringArray("gear_meter") instance=ExtResource("1_r150o")]
+[node name="Player" parent="SubViewportContainer/SubViewport/World" unique_id=1972926718 node_paths=PackedStringArray("gear_meter", "health_bar") instance=ExtResource("1_r150o")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 3.962905, 1.6657808, -2.8684998)
 weapon_scene = ExtResource("3_frkhe")
 gear_meter = NodePath("../../../../UI/CanvasLayer/GearMeter")
+health_bar = NodePath("../../../../UI/CanvasLayer/HealthBar")
 
 [node name="NavigationRegion3D" type="NavigationRegion3D" parent="SubViewportContainer/SubViewport/World" unique_id=1232932362]
 navigation_mesh = SubResource("NavigationMesh_3n5wa")
@@ -163,97 +179,122 @@ transform = Transform3D(0.0074526137, 0, -0.9999722, 0, 1, 0, 0.9999722, 0, 0.00
 [node name="Hip Hop Dancing" parent="SubViewportContainer/SubViewport/World" unique_id=1385225825 instance=ExtResource("7_jw32o")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -3.7819068, 1.4453683, 4.540786)
 
-[node name="Customer" parent="SubViewportContainer/SubViewport/World" unique_id=1439125245 node_paths=PackedStringArray("player") instance=ExtResource("7_50glp")]
+[node name="Customer" parent="SubViewportContainer/SubViewport/World" unique_id=1439125245 node_paths=PackedStringArray("player", "lasers_group") instance=ExtResource("7_50glp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.394899, 0.49489495, 3.121523)
 player = NodePath("../Player")
+lasers_group = NodePath("../Lasers")
 
-[node name="Customer2" parent="SubViewportContainer/SubViewport/World" unique_id=713210261 node_paths=PackedStringArray("player") instance=ExtResource("7_50glp")]
+[node name="Customer2" parent="SubViewportContainer/SubViewport/World" unique_id=713210261 node_paths=PackedStringArray("player", "lasers_group") instance=ExtResource("7_50glp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.931631, 0.49489495, 17.328062)
 player = NodePath("../Player")
+lasers_group = NodePath("../Lasers")
 
-[node name="Customer3" parent="SubViewportContainer/SubViewport/World" unique_id=1073123583 node_paths=PackedStringArray("player") instance=ExtResource("7_50glp")]
+[node name="Customer3" parent="SubViewportContainer/SubViewport/World" unique_id=1073123583 node_paths=PackedStringArray("player", "lasers_group") instance=ExtResource("7_50glp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.931631, 0.49489495, -4.432789)
 player = NodePath("../Player")
+lasers_group = NodePath("../Lasers")
 
-[node name="Customer4" parent="SubViewportContainer/SubViewport/World" unique_id=874462086 node_paths=PackedStringArray("player") instance=ExtResource("7_50glp")]
+[node name="Customer4" parent="SubViewportContainer/SubViewport/World" unique_id=874462086 node_paths=PackedStringArray("player", "lasers_group") instance=ExtResource("7_50glp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.238817, 1.2951488, -4.432789)
 player = NodePath("../Player")
+lasers_group = NodePath("../Lasers")
 
-[node name="Customer5" parent="SubViewportContainer/SubViewport/World" unique_id=1530850045 node_paths=PackedStringArray("player") instance=ExtResource("7_50glp")]
+[node name="Customer5" parent="SubViewportContainer/SubViewport/World" unique_id=1530850045 node_paths=PackedStringArray("player", "lasers_group") instance=ExtResource("7_50glp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.0985107, 1.8310652, -4.432789)
 player = NodePath("../Player")
+lasers_group = NodePath("../Lasers")
 
-[node name="Customer6" parent="SubViewportContainer/SubViewport/World" unique_id=1921109935 node_paths=PackedStringArray("player") instance=ExtResource("7_50glp")]
+[node name="Customer6" parent="SubViewportContainer/SubViewport/World" unique_id=1921109935 node_paths=PackedStringArray("player", "lasers_group") instance=ExtResource("7_50glp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.063168, 0.84902, -4.432789)
 player = NodePath("../Player")
+lasers_group = NodePath("../Lasers")
 
-[node name="Customer7" parent="SubViewportContainer/SubViewport/World" unique_id=1835931927 node_paths=PackedStringArray("player") instance=ExtResource("7_50glp")]
+[node name="Customer7" parent="SubViewportContainer/SubViewport/World" unique_id=1835931927 node_paths=PackedStringArray("player", "lasers_group") instance=ExtResource("7_50glp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.566284, 2.220398, -4.432788)
 player = NodePath("../Player")
+lasers_group = NodePath("../Lasers")
 
-[node name="Customer8" parent="SubViewportContainer/SubViewport/World" unique_id=1805946324 node_paths=PackedStringArray("player") instance=ExtResource("7_50glp")]
+[node name="Customer8" parent="SubViewportContainer/SubViewport/World" unique_id=1805946324 node_paths=PackedStringArray("player", "lasers_group") instance=ExtResource("7_50glp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.566284, 2.220398, 14.287137)
 player = NodePath("../Player")
+lasers_group = NodePath("../Lasers")
 
-[node name="Customer9" parent="SubViewportContainer/SubViewport/World" unique_id=110938319 node_paths=PackedStringArray("player") instance=ExtResource("7_50glp")]
+[node name="Customer9" parent="SubViewportContainer/SubViewport/World" unique_id=110938319 node_paths=PackedStringArray("player", "lasers_group") instance=ExtResource("7_50glp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.3714561, 2.220398, 12.000733)
 player = NodePath("../Player")
+lasers_group = NodePath("../Lasers")
 
-[node name="Customer10" parent="SubViewportContainer/SubViewport/World" unique_id=106452170 node_paths=PackedStringArray("player") instance=ExtResource("7_50glp")]
+[node name="Customer10" parent="SubViewportContainer/SubViewport/World" unique_id=106452170 node_paths=PackedStringArray("player", "lasers_group") instance=ExtResource("7_50glp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.51251, 6.6616096, 12.000733)
 player = NodePath("../Player")
+lasers_group = NodePath("../Lasers")
 
-[node name="Customer11" parent="SubViewportContainer/SubViewport/World" unique_id=2124593261 node_paths=PackedStringArray("player") instance=ExtResource("7_50glp")]
+[node name="Customer11" parent="SubViewportContainer/SubViewport/World" unique_id=2124593261 node_paths=PackedStringArray("player", "lasers_group") instance=ExtResource("7_50glp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.271372, 2.6284318, 12.000733)
 player = NodePath("../Player")
+lasers_group = NodePath("../Lasers")
 
-[node name="Customer12" parent="SubViewportContainer/SubViewport/World" unique_id=1902407957 node_paths=PackedStringArray("player") instance=ExtResource("7_50glp")]
+[node name="Customer12" parent="SubViewportContainer/SubViewport/World" unique_id=1902407957 node_paths=PackedStringArray("player", "lasers_group") instance=ExtResource("7_50glp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2873363, 2.6284308, -20.891724)
 player = NodePath("../Player")
+lasers_group = NodePath("../Lasers")
 
-[node name="Customer13" parent="SubViewportContainer/SubViewport/World" unique_id=984011035 node_paths=PackedStringArray("player") instance=ExtResource("7_50glp")]
+[node name="Customer13" parent="SubViewportContainer/SubViewport/World" unique_id=984011035 node_paths=PackedStringArray("player", "lasers_group") instance=ExtResource("7_50glp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2873363, 2.6946015, -26.005444)
 player = NodePath("../Player")
+lasers_group = NodePath("../Lasers")
 
-[node name="Customer14" parent="SubViewportContainer/SubViewport/World" unique_id=2007999149 node_paths=PackedStringArray("player") instance=ExtResource("7_50glp")]
+[node name="Customer14" parent="SubViewportContainer/SubViewport/World" unique_id=2007999149 node_paths=PackedStringArray("player", "lasers_group") instance=ExtResource("7_50glp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2873363, -3.7298875, -15.53877)
 player = NodePath("../Player")
+lasers_group = NodePath("../Lasers")
 
-[node name="Customer15" parent="SubViewportContainer/SubViewport/World" unique_id=702496789 node_paths=PackedStringArray("player") instance=ExtResource("7_50glp")]
+[node name="Customer15" parent="SubViewportContainer/SubViewport/World" unique_id=702496789 node_paths=PackedStringArray("player", "lasers_group") instance=ExtResource("7_50glp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2873363, 3.9951587, -19.573124)
 player = NodePath("../Player")
+lasers_group = NodePath("../Lasers")
 
-[node name="Customer16" parent="SubViewportContainer/SubViewport/World" unique_id=521698231 node_paths=PackedStringArray("player") instance=ExtResource("7_50glp")]
+[node name="Customer16" parent="SubViewportContainer/SubViewport/World" unique_id=521698231 node_paths=PackedStringArray("player", "lasers_group") instance=ExtResource("7_50glp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2873363, 5.047219, -24.72049)
 player = NodePath("../Player")
+lasers_group = NodePath("../Lasers")
 
-[node name="Customer17" parent="SubViewportContainer/SubViewport/World" unique_id=1625187884 node_paths=PackedStringArray("player") instance=ExtResource("7_50glp")]
+[node name="Customer17" parent="SubViewportContainer/SubViewport/World" unique_id=1625187884 node_paths=PackedStringArray("player", "lasers_group") instance=ExtResource("7_50glp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2873363, 3.9157443, -22.965551)
 player = NodePath("../Player")
+lasers_group = NodePath("../Lasers")
 
-[node name="Customer18" parent="SubViewportContainer/SubViewport/World" unique_id=1377166192 node_paths=PackedStringArray("player") instance=ExtResource("7_50glp")]
+[node name="Customer18" parent="SubViewportContainer/SubViewport/World" unique_id=1377166192 node_paths=PackedStringArray("player", "lasers_group") instance=ExtResource("7_50glp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2873363, 5.256807, -11.146149)
 player = NodePath("../Player")
+lasers_group = NodePath("../Lasers")
 
-[node name="Customer19" parent="SubViewportContainer/SubViewport/World" unique_id=764697696 node_paths=PackedStringArray("player") instance=ExtResource("7_50glp")]
+[node name="Customer19" parent="SubViewportContainer/SubViewport/World" unique_id=764697696 node_paths=PackedStringArray("player", "lasers_group") instance=ExtResource("7_50glp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2873363, 1.6732082, 26.454674)
 player = NodePath("../Player")
+lasers_group = NodePath("../Lasers")
 
-[node name="Customer21" parent="SubViewportContainer/SubViewport/World" unique_id=1835944435 node_paths=PackedStringArray("player") instance=ExtResource("7_50glp")]
+[node name="Customer21" parent="SubViewportContainer/SubViewport/World" unique_id=1835944435 node_paths=PackedStringArray("player", "lasers_group") instance=ExtResource("7_50glp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.6533833, 1.6732082, 26.803518)
 player = NodePath("../Player")
+lasers_group = NodePath("../Lasers")
 
-[node name="Customer22" parent="SubViewportContainer/SubViewport/World" unique_id=1416071232 node_paths=PackedStringArray("player") instance=ExtResource("7_50glp")]
+[node name="Customer22" parent="SubViewportContainer/SubViewport/World" unique_id=1416071232 node_paths=PackedStringArray("player", "lasers_group") instance=ExtResource("7_50glp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.6533833, 1.6732082, 19.123333)
 player = NodePath("../Player")
+lasers_group = NodePath("../Lasers")
 
-[node name="Customer23" parent="SubViewportContainer/SubViewport/World" unique_id=611919498 node_paths=PackedStringArray("player") instance=ExtResource("7_50glp")]
+[node name="Customer23" parent="SubViewportContainer/SubViewport/World" unique_id=611919498 node_paths=PackedStringArray("player", "lasers_group") instance=ExtResource("7_50glp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.845526, 1.6732082, 19.123333)
 player = NodePath("../Player")
+lasers_group = NodePath("../Lasers")
 
-[node name="Customer20" parent="SubViewportContainer/SubViewport/World" unique_id=1621358196 node_paths=PackedStringArray("player") instance=ExtResource("7_50glp")]
+[node name="Customer20" parent="SubViewportContainer/SubViewport/World" unique_id=1621358196 node_paths=PackedStringArray("player", "lasers_group") instance=ExtResource("7_50glp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2873363, 3.271185, 20.659508)
 player = NodePath("../Player")
+lasers_group = NodePath("../Lasers")
+
+[node name="Lasers" type="Node3D" parent="SubViewportContainer/SubViewport/World" unique_id=2103974807]
 
 [node name="UI" type="Control" parent="." unique_id=549994049]
 layout_mode = 3
@@ -335,3 +376,36 @@ libraries/ = SubResource("AnimationLibrary_frkhe")
 [node name="GearSFX" type="AudioStreamPlayer" parent="UI/CanvasLayer/GearMeter" unique_id=1860250645]
 stream = ExtResource("12_grg3l")
 volume_db = -10.0
+
+[node name="HealthBar" type="ProgressBar" parent="UI/CanvasLayer" unique_id=1542700444]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -643.0
+offset_top = -109.0
+offset_right = 643.0
+offset_bottom = -51.0
+grow_horizontal = 2
+grow_vertical = 0
+size_flags_horizontal = 4
+theme_override_styles/background = SubResource("StyleBoxFlat_1des2")
+theme_override_styles/fill = SubResource("StyleBoxFlat_an6q6")
+step = 1.0
+value = 100.0
+show_percentage = false
+
+[node name="ScoreLabel" type="Label" parent="UI/CanvasLayer" unique_id=269189662]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -94.5
+offset_right = 94.5
+offset_bottom = 69.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 50
+text = "Score: 0"
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("14_1p5hy")

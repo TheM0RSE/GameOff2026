@@ -4,7 +4,7 @@ func _ready():
 	reset()
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("reset"):
 		get_tree().reload_current_scene()
 		reset()
@@ -50,6 +50,8 @@ const GEAR_DATA: Dictionary = {
 var start_gear = GearState.ONE
 var current_gear : GearState
 var gearmeter_value : int
+var score = 0
+signal score_changed(score)
 
 func update_gear_state(gear: GearState):
 	current_gear = gear
@@ -63,9 +65,17 @@ func get_speed_mult() -> float:
 	return GEAR_DATA[current_gear]["speed_mult"]
 func get_jump_mult() -> float:
 	return GEAR_DATA[current_gear]["jump_mult"]
+func get_damage_mult() -> float:
+	return GEAR_DATA[current_gear]["damage_mult"]
 func get_scaling_factor() -> float:
 	return GEAR_DATA[current_gear]["scaling_factor"]
+func add_score(value: int):
+	score += value
+	score_changed.emit(score)
+func get_score() -> int:
+	return score
 	
 func reset():
 	current_gear = start_gear
 	gearmeter_value = 0
+	score = 0

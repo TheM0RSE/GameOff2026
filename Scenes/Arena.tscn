@@ -1,9 +1,17 @@
 [gd_scene format=3 uid="uid://dqw8eu2rkg3ea"]
 
+[ext_resource type="Script" uid="uid://cddvgwj63tt8w" path="res://Scenes/arena.gd" id="1_l0ud6"]
 [ext_resource type="Texture2D" uid="uid://do471sf84n5uo" path="res://Skyboxes/PSX_Skyboxes_SpaceNebula/ringed_planet/panorama_1024x512.png" id="1_pyk7t"]
 [ext_resource type="Material" uid="uid://c15qc4yy034j3" path="res://Environment/Materials/Rock/Rock_01/new_standard_material_3d.tres" id="1_x00a1"]
 [ext_resource type="PackedScene" uid="uid://c2f7or57sbcfm" path="res://Entities/Player/Player.tscn" id="2_x00a1"]
 [ext_resource type="Script" uid="uid://b7j8oinw4ygei" path="res://Scenes/fps.gd" id="3_4f205"]
+[ext_resource type="PackedScene" uid="uid://dulq0ckibflvo" path="res://Entities/WorkerRobot/WorkerRobot.tscn" id="4_7dk6h"]
+[ext_resource type="Texture2D" uid="uid://b4y6dqq4q3pvo" path="res://UI/GearMeter/GearMeterEmpty.png" id="5_0ds76"]
+[ext_resource type="Texture2D" uid="uid://cf6uolvwtrmqp" path="res://UI/GearMeter/GearMeterFilled.png" id="6_7dk6h"]
+[ext_resource type="Script" uid="uid://b57ipvfujt6s4" path="res://UI/gear_meter.gd" id="7_l0ud6"]
+[ext_resource type="Texture2D" uid="uid://natl2uxltb2c" path="res://UI/GearMeter/Gear.png" id="8_q3i8e"]
+[ext_resource type="AudioStream" uid="uid://ctpg4tthmllcw" path="res://UI/GearMeter/GearSFX.wav" id="9_hvw3n"]
+[ext_resource type="Script" uid="uid://icsffn82o6wn" path="res://Scenes/score_label.gd" id="10_3pegn"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_dpcf1"]
 panorama = ExtResource("1_pyk7t")
@@ -20,11 +28,72 @@ volumetric_fog_temporal_reprojection_enabled = false
 volumetric_fog_temporal_reprojection_amount = 0.99
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_bugre"]
+vertices = PackedVector3Array(-33.126476, 32.85095, -59.172607, -33.126476, 32.85095, -51.922607, -31.376476, 32.85095, -50.672607, 31.373524, 32.85095, -50.672607, 33.373524, 32.85095, -51.922607, 33.373524, 32.85095, -59.172607, -33.126476, 32.85095, 51.827393, -31.376476, 32.85095, 50.827393, -32.126476, 32.85095, 50.077393, -33.876476, 32.85095, 50.827393, -37.126476, 32.85095, 50.827393, -32.126476, 32.85095, -49.922607, -33.876476, 32.85095, -50.922607, -37.126476, 32.85095, -50.922607, 32.123524, 32.85095, 50.077393, 31.623524, 32.85095, 50.577393, 33.373524, 32.85095, 51.827393, 34.123524, 32.85095, 50.827393, 37.123524, 32.85095, 50.827393, 37.123524, 32.85095, -50.922607, 34.123524, 32.85095, -50.922607, 32.123524, 32.85095, -49.922607, -7.3764763, 1.2509468, -47.672607, 5.8735237, 1.2509468, -47.672607, 6.1235237, 1.2509468, -48.672607, -30.126476, 1.2509468, -48.672607, -7.3764763, 1.1509469, -24.422607, -5.6264763, 0.3509469, -24.422607, -5.6264763, 0.3509469, -45.672607, -7.3764763, 1.1509469, -45.672607, -7.8764763, 1.2509468, -47.172607, -7.8764763, 1.2509468, -23.422607, -30.126476, 1.2509468, -23.422607, 7.3735237, 1.2509468, -47.672607, 30.123524, 1.2509468, -48.672607, 7.3735237, 1.1509469, -45.672607, 5.6235237, 0.3509469, -45.672607, 5.6235237, 0.3509469, -24.422607, 7.3735237, 1.1509469, -24.422607, 7.8735237, 1.2509468, -46.172607, 7.8735237, 1.2509468, -23.422607, 30.123524, 1.2509468, -23.422607, -2.8139763, -0.9490533, -24.422607, 2.8110237, -0.9490533, -24.422607, 2.8110237, -0.9490533, -45.672607, -2.8139763, -0.9490533, -45.672607, 2.3788605, -0.9490533, -37.68997, -2.1463203, -0.9490533, -40.654774, -3.6511154, -0.6490531, -36.16799, -3.6414032, -0.6490531, -42.181686, -2.1060295, -0.9490533, -34.691086, -3.6108246, -0.6490531, -30.154305, -2.1157417, -0.9490533, -28.677395, 2.349369, -0.9490533, -27.178513, -3.6406822, -0.6490531, -27.172459, -2.1161003, -0.9490533, -36.157005, 3.8843803, -0.4490533, -27.167522, 3.8940926, -0.4490533, -33.181213, 2.3590775, -0.9490533, -33.1922, -2.1358871, -0.9490533, -31.659239, 7.3735237, 1.2509468, -22.422607, 30.123524, 1.2509468, 48.827393, -7.3764763, 1.2509468, -22.422607, -30.126476, 1.2509468, 48.827393, -33.126476, 32.85095, 59.077393, 33.373524, 32.85095, 59.077393)
+polygons = [PackedInt32Array(1, 0, 2), PackedInt32Array(2, 0, 3), PackedInt32Array(3, 0, 4), PackedInt32Array(4, 0, 5), PackedInt32Array(7, 6, 8), PackedInt32Array(8, 6, 9), PackedInt32Array(9, 10, 8), PackedInt32Array(8, 10, 11), PackedInt32Array(11, 10, 12), PackedInt32Array(12, 10, 13), PackedInt32Array(2, 11, 1), PackedInt32Array(1, 11, 12), PackedInt32Array(15, 14, 16), PackedInt32Array(16, 14, 17), PackedInt32Array(17, 14, 18), PackedInt32Array(18, 14, 21), PackedInt32Array(18, 21, 20), PackedInt32Array(18, 20, 19), PackedInt32Array(3, 4, 21), PackedInt32Array(21, 4, 20), PackedInt32Array(23, 22, 24), PackedInt32Array(24, 22, 25), PackedInt32Array(29, 28, 26), PackedInt32Array(26, 28, 27), PackedInt32Array(25, 22, 30), PackedInt32Array(26, 31, 29), PackedInt32Array(29, 31, 30), PackedInt32Array(30, 31, 32), PackedInt32Array(30, 32, 25), PackedInt32Array(23, 24, 33), PackedInt32Array(33, 24, 34), PackedInt32Array(38, 37, 35), PackedInt32Array(35, 37, 36), PackedInt32Array(39, 33, 34), PackedInt32Array(35, 39, 38), PackedInt32Array(38, 39, 40), PackedInt32Array(40, 39, 41), PackedInt32Array(41, 39, 34), PackedInt32Array(45, 49, 28), PackedInt32Array(28, 48, 27), PackedInt32Array(27, 54, 42), PackedInt32Array(42, 53, 43), PackedInt32Array(43, 56, 37), PackedInt32Array(37, 57, 36), PackedInt32Array(36, 46, 44), PackedInt32Array(44, 47, 45), PackedInt32Array(49, 48, 28), PackedInt32Array(45, 47, 49), PackedInt32Array(48, 51, 27), PackedInt32Array(54, 52, 42), PackedInt32Array(27, 51, 54), PackedInt32Array(53, 56, 43), PackedInt32Array(42, 52, 53), PackedInt32Array(56, 57, 37), PackedInt32Array(57, 46, 36), PackedInt32Array(46, 47, 44), PackedInt32Array(49, 47, 48), PackedInt32Array(48, 59, 51), PackedInt32Array(54, 51, 52), PackedInt32Array(53, 57, 56), PackedInt32Array(52, 59, 53), PackedInt32Array(57, 58, 46), PackedInt32Array(46, 55, 47), PackedInt32Array(47, 55, 48), PackedInt32Array(59, 52, 51), PackedInt32Array(48, 50, 59), PackedInt32Array(53, 58, 57), PackedInt32Array(59, 58, 53), PackedInt32Array(58, 55, 46), PackedInt32Array(55, 50, 48), PackedInt32Array(50, 58, 59), PackedInt32Array(58, 50, 55), PackedInt32Array(40, 41, 60), PackedInt32Array(60, 41, 61), PackedInt32Array(31, 62, 32), PackedInt32Array(32, 62, 63), PackedInt32Array(60, 61, 62), PackedInt32Array(62, 61, 63), PackedInt32Array(6, 7, 64), PackedInt32Array(64, 7, 15), PackedInt32Array(64, 15, 16), PackedInt32Array(64, 16, 65)]
 cell_height = 0.1
 agent_height = 2.0
 agent_radius = 1.0
 
-[node name="Arena" type="Node3D" unique_id=58985104]
+[sub_resource type="BoxShape3D" id="BoxShape3D_3n5wa"]
+size = Vector3(58.74524, 8.58313, 92.48622)
+
+[sub_resource type="Animation" id="Animation_4kpch"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Gear:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_grg3l"]
+resource_name = "gear_spin"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Gear:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.7),
+"transitions": PackedFloat32Array(1, 2.639016, 1),
+"update": 0,
+"values": [0.0, 6.632251157578453, 6.283185307179586]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_3sm8e"]
+_data = {
+&"RESET": SubResource("Animation_4kpch"),
+&"gear_spin": SubResource("Animation_grg3l")
+}
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xon8w"]
+bg_color = Color(0.6, 0.6, 0.6, 0.39215687)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rw01f"]
+bg_color = Color(0.629923, 0, 0.24765047, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[node name="Arena" type="Node3D" unique_id=58985104 node_paths=PackedStringArray("player", "spawn_box", "world_node", "robot_group")]
+script = ExtResource("1_l0ud6")
+robot_scene = ExtResource("4_7dk6h")
+player = NodePath("SubViewportContainer/SubViewport/World/Player")
+spawn_box = NodePath("SubViewportContainer/SubViewport/World/Area3D/CollisionShape3D")
+world_node = NodePath("SubViewportContainer/SubViewport/World")
+robot_group = NodePath("SubViewportContainer/SubViewport/World/Robots")
 
 [node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=1538469879]
 texture_filter = 1
@@ -60,9 +129,11 @@ spot_angle = 72.64088
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="SubViewportContainer/SubViewport/World/Lighting" unique_id=680303603]
 transform = Transform3D(1, 0, 0, 0, -0.08647967, 0.9962536, 0, -0.9962536, -0.08647967, 0, 0, 0)
 
-[node name="Player" parent="SubViewportContainer/SubViewport/World" unique_id=1972926718 instance=ExtResource("2_x00a1")]
-transform = Transform3D(0.9623565, 0, 0.27179015, 0, 1, 0, -0.27179015, 0, 0.9623565, 0.63244486, 3.736394, -0.85529494)
+[node name="Player" parent="SubViewportContainer/SubViewport/World" unique_id=1972926718 node_paths=PackedStringArray("gear_meter", "health_bar") instance=ExtResource("2_x00a1")]
+transform = Transform3D(0.9623565, 0, 0.27179015, 0, 1, 0, -0.27179015, 0, 0.9623565, 0, 1.7, 28.978)
 floor_snap_length = 0.5
+gear_meter = NodePath("../../../../UI/CanvasLayer/GearMeter")
+health_bar = NodePath("../../../../UI/CanvasLayer/HealthBar")
 
 [node name="NavigationRegion3D" type="NavigationRegion3D" parent="SubViewportContainer/SubViewport/World" unique_id=1495084746]
 navigation_mesh = SubResource("NavigationMesh_bugre")
@@ -71,89 +142,86 @@ navigation_mesh = SubResource("NavigationMesh_bugre")
 
 [node name="Props" type="Node3D" parent="SubViewportContainer/SubViewport/World/NavigationRegion3D/Enviroment" unique_id=1504979997]
 
-[node name="Map" type="Node3D" parent="SubViewportContainer/SubViewport/World" unique_id=696249064]
+[node name="Map" type="Node3D" parent="SubViewportContainer/SubViewport/World/NavigationRegion3D" unique_id=696249064]
 
-[node name="Walls" type="Node3D" parent="SubViewportContainer/SubViewport/World/Map" unique_id=371894450]
+[node name="Walls" type="Node3D" parent="SubViewportContainer/SubViewport/World/NavigationRegion3D/Map" unique_id=371894450]
 
-[node name="Wall3" type="CSGBox3D" parent="SubViewportContainer/SubViewport/World/Map/Walls" unique_id=1219544446]
+[node name="Wall3" type="CSGBox3D" parent="SubViewportContainer/SubViewport/World/NavigationRegion3D/Map/Walls" unique_id=1219544446]
 transform = Transform3D(5, 0, 0, 0, 2, 0, 0, 0, 10, -34.714, 15, 0)
 use_collision = true
 size = Vector3(1.3649902, 17.690247, 10.345215)
 material = ExtResource("1_x00a1")
 
-[node name="Wall4" type="CSGBox3D" parent="SubViewportContainer/SubViewport/World/Map/Walls" unique_id=673339418]
+[node name="Wall4" type="CSGBox3D" parent="SubViewportContainer/SubViewport/World/NavigationRegion3D/Map/Walls" unique_id=673339418]
 transform = Transform3D(5, 0, 0, 0, 2, 0, 0, 0, 10, 34.7, 15, 0)
 use_collision = true
 size = Vector3(1.3649902, 17.690247, 10.345215)
 material = ExtResource("1_x00a1")
 
-[node name="Wall" type="CSGBox3D" parent="SubViewportContainer/SubViewport/World/Map/Walls" unique_id=1325463078]
+[node name="Wall" type="CSGBox3D" parent="SubViewportContainer/SubViewport/World/NavigationRegion3D/Map/Walls" unique_id=1325463078]
 transform = Transform3D(50, 0, 0, 0, 2, 0, 0, 0, 1, 0, 15, 55)
 use_collision = true
 size = Vector3(1.3649902, 17.690247, 10.345215)
 material = ExtResource("1_x00a1")
 
-[node name="Wall2" type="CSGBox3D" parent="SubViewportContainer/SubViewport/World/Map/Walls" unique_id=725099399]
+[node name="Wall2" type="CSGBox3D" parent="SubViewportContainer/SubViewport/World/NavigationRegion3D/Map/Walls" unique_id=725099399]
 transform = Transform3D(50, 0, 0, 0, 2, 0, 0, 0, 1, 0, 15, -55)
 use_collision = true
 size = Vector3(1.3649902, 17.690247, 10.345215)
 material = ExtResource("1_x00a1")
 
-[node name="Ground" type="Node3D" parent="SubViewportContainer/SubViewport/World/Map" unique_id=1195122804]
+[node name="Ground" type="Node3D" parent="SubViewportContainer/SubViewport/World/NavigationRegion3D/Map" unique_id=1195122804]
 
-[node name="Catwalk" type="CSGBox3D" parent="SubViewportContainer/SubViewport/World/Map/Ground" unique_id=803015179]
-transform = Transform3D(5, 0, 0, 0, 0.5, 0, 0, 0, 10, 29, 0, 0)
+[node name="Floor" type="CSGBox3D" parent="SubViewportContainer/SubViewport/World/NavigationRegion3D/Map/Ground" unique_id=1945279638]
+transform = Transform3D(6, 0, 0, 0, 0.128, 0, 0, 0, 10, 0.060058594, 0, 0)
 use_collision = true
-size = Vector3(1.3649902, 17.690247, 10.345215)
+size = Vector3(11.18457, 17.690247, 10.345215)
 material = ExtResource("1_x00a1")
 
-[node name="Catwalk2" type="CSGBox3D" parent="SubViewportContainer/SubViewport/World/Map/Ground" unique_id=2127108455]
-transform = Transform3D(5, 0, 0, 0, 0.5, 0, 0, 0, 10, -29, 0, 0)
-use_collision = true
-size = Vector3(1.3649902, 17.690247, 10.345215)
-material = ExtResource("1_x00a1")
-
-[node name="Floor" type="CSGBox3D" parent="SubViewportContainer/SubViewport/World/Map/Ground" unique_id=1945279638]
-transform = Transform3D(6, 0, 0, 0, 0.128, 0, 0, 0, 10, 0, 0, 0)
-use_collision = true
-size = Vector3(8.79541, 17.690247, 10.345215)
-material = ExtResource("1_x00a1")
-
-[node name="Floor3" type="CSGBox3D" parent="SubViewportContainer/SubViewport/World/Map/Ground/Floor" unique_id=554403951]
+[node name="Floor3" type="CSGBox3D" parent="SubViewportContainer/SubViewport/World/NavigationRegion3D/Map/Ground/Floor" unique_id=554403951]
 transform = Transform3D(0.30355895, 0, 0, 0, 1, 0, 0, 0, 0.225254, 0, 0.28020513, -3.5067892)
 operation = 2
 use_collision = true
 size = Vector3(8.79541, 17.690247, 10.345215)
 material = ExtResource("1_x00a1")
 
-[node name="Floor4" type="CSGBox3D" parent="SubViewportContainer/SubViewport/World/Map/Ground/Floor" unique_id=305481919]
+[node name="Floor4" type="CSGBox3D" parent="SubViewportContainer/SubViewport/World/NavigationRegion3D/Map/Ground/Floor" unique_id=305481919]
 transform = Transform3D(0.30355895, 0, 0, 0, 1, 0, 0, 0, 0.225254, 0, 0.2802051, -3.5067892)
 operation = 2
 use_collision = true
 size = Vector3(8.79541, 17.690247, 10.345215)
 material = ExtResource("1_x00a1")
 
-[node name="Ramp" type="CSGBox3D" parent="SubViewportContainer/SubViewport/World/Map/Ground" unique_id=440001899]
+[node name="Ramp" type="CSGBox3D" parent="SubViewportContainer/SubViewport/World/NavigationRegion3D/Map/Ground" unique_id=440001899]
 transform = Transform3D(0.6406353, 0.051063485, 0, -0.2787093, 0.11737342, 0, 0, 0, 7.359097, -5.697479, -1.109005, -35.312733)
 use_collision = true
 size = Vector3(8.624512, 17.690247, 3.3928223)
 material = ExtResource("1_x00a1")
 
-[node name="Ramp2" type="CSGBox3D" parent="SubViewportContainer/SubViewport/World/Map/Ground" unique_id=810115362]
+[node name="Ramp2" type="CSGBox3D" parent="SubViewportContainer/SubViewport/World/NavigationRegion3D/Map/Ground" unique_id=810115362]
 transform = Transform3D(-0.6406353, -0.051063474, -6.433527e-07, -0.27870926, 0.11737342, 0, 5.600612e-08, 4.4641113e-09, -7.359097, 5.695953, -1.109005, -35.312733)
 use_collision = true
 size = Vector3(8.624512, 17.690247, 3.3928223)
 material = ExtResource("1_x00a1")
 
-[node name="UI" type="Control" parent="." unique_id=1389329484]
+[node name="Robots" type="Node3D" parent="SubViewportContainer/SubViewport/World" unique_id=1316591533]
+
+[node name="Area3D" type="Area3D" parent="SubViewportContainer/SubViewport/World" unique_id=181234096]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SubViewportContainer/SubViewport/World/Area3D" unique_id=272297945]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.35528564, 3.791565, -1.8570328)
+shape = SubResource("BoxShape3D_3n5wa")
+debug_color = Color(0.9313861, 1.3144488, 0, 0.87058824)
+
+[node name="UI" type="Control" parent="." unique_id=817187775]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
-[node name="CanvasLayer" type="CanvasLayer" parent="UI" unique_id=725253805]
+[node name="CanvasLayer" type="CanvasLayer" parent="UI" unique_id=1665418133]
 
-[node name="FPS" type="Label" parent="UI/CanvasLayer" unique_id=1667780068]
+[node name="FPS" type="Label" parent="UI/CanvasLayer" unique_id=1890849157]
 texture_filter = 1
 offset_left = 5.0
 offset_top = 5.0
@@ -162,3 +230,99 @@ offset_bottom = 112.0
 size_flags_horizontal = 4
 theme_override_font_sizes/font_size = 80
 script = ExtResource("3_4f205")
+
+[node name="GearMeter" type="TextureProgressBar" parent="UI/CanvasLayer" unique_id=1413207757 node_paths=PackedStringArray("animation_player", "gear_label", "gear_sfx")]
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -270.0
+offset_top = -250.0
+offset_right = -250.0
+offset_bottom = -198.0
+grow_horizontal = 0
+grow_vertical = 2
+scale = Vector2(10, 10)
+fill_mode = 3
+texture_under = ExtResource("5_0ds76")
+texture_progress = ExtResource("6_7dk6h")
+texture_progress_offset = Vector2(0, 1)
+script = ExtResource("7_l0ud6")
+animation_player = NodePath("AnimationPlayer")
+gear_label = NodePath("Gear/GearLabel")
+gear_sfx = NodePath("GearSFX")
+
+[node name="Gear" type="TextureRect" parent="UI/CanvasLayer/GearMeter" unique_id=127988399]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = -16.0
+offset_top = -16.0
+offset_right = 16.0
+offset_bottom = 16.0
+grow_vertical = 0
+scale = Vector2(0.5, 0.5)
+pivot_offset = Vector2(16, 16)
+texture = ExtResource("8_q3i8e")
+
+[node name="GearLabel" type="Label" parent="UI/CanvasLayer/GearMeter/Gear" unique_id=637653878]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -19.2
+offset_top = -39.399998
+offset_right = 9.799999
+offset_bottom = 29.600002
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.2, 0.2)
+pivot_offset = Vector2(20, 40)
+theme_override_font_sizes/font_size = 50
+text = "1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="UI/CanvasLayer/GearMeter" unique_id=476196464]
+libraries/ = SubResource("AnimationLibrary_3sm8e")
+
+[node name="GearSFX" type="AudioStreamPlayer" parent="UI/CanvasLayer/GearMeter" unique_id=1640402326]
+stream = ExtResource("9_hvw3n")
+volume_db = -10.0
+
+[node name="HealthBar" type="ProgressBar" parent="UI/CanvasLayer" unique_id=339458311]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -643.0
+offset_top = -109.0
+offset_right = 643.0
+offset_bottom = -51.0
+grow_horizontal = 2
+grow_vertical = 0
+size_flags_horizontal = 4
+theme_override_styles/background = SubResource("StyleBoxFlat_xon8w")
+theme_override_styles/fill = SubResource("StyleBoxFlat_rw01f")
+step = 1.0
+value = 100.0
+show_percentage = false
+
+[node name="ScoreLabel" type="Label" parent="UI/CanvasLayer" unique_id=1666690613]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -94.5
+offset_right = 94.5
+offset_bottom = 69.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 50
+text = "Score: 0"
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("10_3pegn")

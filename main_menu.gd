@@ -25,7 +25,7 @@ func _ready():
 	$SettingsMenu/Button.pressed.connect(_on_back)
 
 func _on_play():
-	get_tree().change_scene_to_file("res://Scenes/Main.tscn")
+	get_tree().change_scene_to_file("res://Scenes/Arena.tscn")
 
 func _on_quit():
 	get_tree().quit()
