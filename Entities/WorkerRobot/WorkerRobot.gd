@@ -18,7 +18,8 @@ extends CharacterBody3D
 var laser_cooldown_timer = laser_cooldown
 @export var laser_scene : PackedScene
 @export var shoot_point : Node3D
-@export var lasers_group : Node3D
+
+var world_node : Node3D
 
 func _ready() -> void:
 	# Wait for the navigation map to sync
@@ -62,13 +63,13 @@ func _physics_process(delta: float) -> void:
 	laser_cooldown_timer -= delta
 
 func shoot():
-	if not laser_scene or not player or not lasers_group:
+	if not laser_scene or not player or not world_node:
 		return
 	var laser = laser_scene.instantiate()
 	laser.global_position = shoot_point.global_position
 	laser.direction = (player.global_position - shoot_point.global_position).normalized()
 	laser.rotation = Basis.looking_at(laser.direction, Vector3.UP).get_euler()
-	lasers_group.add_child(laser)
+	world_node.add_child(laser)
 
 func take_damage(collider: Area3D, damage: int) -> int:
 	if not health_component:
