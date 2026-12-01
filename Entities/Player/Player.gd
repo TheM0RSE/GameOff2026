@@ -109,6 +109,11 @@ var current_weapon : Weapon
 # Gear meter
 @export var gear_meter : TextureProgressBar
 
+@export var health_component: HealthComponent # Handles health and damage
+@export var health_bar: ProgressBar
+
+@export var death_screen : PackedScene
+
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED # Lock mouse ingame
 	cam_smooth_y = camera.global_position.y
@@ -415,3 +420,16 @@ func update_gear_meter(damage: int):
 		gear_meter.add_value(damage)
 	else:
 		print("No gear meter defined")
+
+func take_damage(damage: int):
+	if health_component:
+		health_component.take_damage(damage)
+
+func _on_health_component_health_changed(current_health: int) -> void:
+	if not health_bar:
+		return
+	health_bar.value = current_health # Update healthbar with new current health
+
+func _on_health_component_died() -> void:
+	if death_screen:
+		get_tree().change_scene_to_packed(death_screen)

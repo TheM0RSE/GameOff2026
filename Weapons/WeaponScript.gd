@@ -31,7 +31,7 @@ func shoot():
 	if collision:
 		var hit = collision["collider"]
 		if hit.owner.has_method("take_damage"):
-			var damage = hit.owner.take_damage(hit, damage)
+			var damage = hit.owner.take_damage(hit, damage * GameManager.get_damage_mult())
 			if player.has_method("update_gear_meter"):
 				player.update_gear_meter(damage)
 		

@@ -98,5 +98,5 @@ func _on_health_component_damage_taken(amount: int) -> void: # What happens when
 		animation_player.play("hit_point_anim")
 
 func _on_health_component_died() -> void: # What happens when the enemy dies?
+	GameManager.add_score(1)
 	queue_free() # Deletes itself
-	pass 

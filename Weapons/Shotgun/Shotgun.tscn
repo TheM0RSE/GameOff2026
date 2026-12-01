@@ -44,7 +44,7 @@ _data = {
 script = ExtResource("1_axhlk")
 shoot_sfx = NodePath("ShootSFX")
 animation_player = NodePath("AnimationPlayer")
-damage = 40
+damage = 30
 shoot_rate = 1.0
 recoil_force = 10
 

@@ -1,6 +1,7 @@
 extends Area3D
 
-@export var speed := 15
+var speed := 15
+var damage = 1
 var direction: Vector3 = Vector3.ZERO
 
 func _physics_process(delta: float) -> void:
@@ -8,5 +9,6 @@ func _physics_process(delta: float) -> void:
 
 func _on_body_entered(body: Node3D) -> void:
 	if body.is_in_group("Player"):
-		print("HIT PLAYER")
+		if body.has_method("take_damage"):
+			body.take_damage(damage)
 	queue_free()
